@@ -34,17 +34,20 @@ export function Sidebar() {
     router.push('/login')
   }
 
+  const isAdmin = user?.role === 'ADMIN'
   const navItems = [
     { label: 'Tableau de bord', href: '/dashboard', icon: LayoutDashboard },
     { label: 'Nouvelle demande', href: '/dashboard/new-request', icon: Plus },
     {
-      label: 'Mes demandes',
+      label: isAdmin ? 'Les demandes' : 'Mes demandes',
       href: '/dashboard/requests',
       icon: ClipboardList,
       badge: requestCount,
     },
-    { label: 'Transporteurs', href: '/dashboard/transporters', icon: Truck },
-    { label: 'Suivi', href: '/dashboard/suivi', icon: MapPinned },
+    ...(isAdmin ? [
+      { label: 'Transporteurs', href: '/dashboard/transporters', icon: Truck },
+      { label: 'Suivi', href: '/dashboard/suivi', icon: MapPinned },
+    ] : []),
     { label: 'Paramètres', href: '/dashboard/settings', icon: Settings },
   ]
 
