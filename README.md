@@ -35,3 +35,4 @@ NEXT_PUBLIC_API_URL=http://localhost:3001
 - **Tailwind CSS** pour le styling
 - **Axios** avec intercepteurs JWT
 # frontend-ihm
+# frontend-ihm

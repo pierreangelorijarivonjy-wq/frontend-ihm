@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  @apply border-gray-200;
+}
+
+body {
+  @apply bg-background text-text;
+}
+
+a {
+  @apply transition-colors duration-200;
+}
+
+button {
+  @apply cursor-pointer transition-all duration-200;
+}
+
+button:disabled {
+  @apply cursor-not-allowed opacity-50;
+}
+
+.form-input {
+  @apply w-full px-4 py-3 border border-gray-200 rounded-lg bg-white text-text placeholder-secondary focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent;
+}
+
+.form-label {
+  @apply block text-sm font-medium text-text mb-2;
+}
+
+.form-error {
+  @apply text-danger text-sm mt-1;
+}
+
+.btn-primary {
+  @apply px-6 py-3 bg-accent text-white rounded-lg font-semibold hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2;
+}
+
+.btn-secondary {
+  @apply px-6 py-3 bg-gray-200 text-text rounded-lg font-semibold hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-300 focus:ring-offset-2;
+}
+
+.btn-ghost {
+  @apply px-4 py-2 text-accent hover:bg-red-50 rounded-lg font-medium;
+}
+
+.badge {
+  @apply inline-block px-3 py-1 rounded-full text-xs font-medium;
+}
+
+.badge-success {
+  @apply bg-green-100 text-green-800;
+}
+
+.badge-warning {
+  @apply bg-yellow-100 text-yellow-800;
+}
+
+.badge-danger {
+  @apply bg-red-100 text-red-800;
+}
+
+.badge-info {
+  @apply bg-blue-100 text-blue-800;
+}
+
+.card {
+  @apply bg-card rounded-xl shadow-sm border border-gray-100 p-6;
+}
+
+.divider {
+  @apply h-px bg-gray-200 my-4;
+}
