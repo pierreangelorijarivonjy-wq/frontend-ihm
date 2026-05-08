@@ -11,7 +11,7 @@ import { AlertCircle, CheckCircle2 } from 'lucide-react'
 
 const profileSchema = z.object({
   name: z.string().min(2, 'Le nom doit contenir au moins 2 caractères'),
-  email: z.string().email('Email invalide'),
+  username: z.string().min(2, 'Le nom d\'utilisateur doit contenir au moins 2 caractères'),
 })
 
 type ProfileForm = z.infer<typeof profileSchema>
@@ -38,7 +38,7 @@ export default function SettingsPage() {
         const { data } = await api.get('/users/me')
         reset({
           name: data.name,
-          email: data.email,
+          username: data.username,
         })
       } catch {
         setLoadError('Impossible de charger votre profil.')
@@ -57,7 +57,7 @@ export default function SettingsPage() {
         setAuth(
           {
             id: updated.id,
-            email: updated.email,
+            username: updated.username,
             name: updated.name,
             role: updated.role,
           },
@@ -136,17 +136,17 @@ export default function SettingsPage() {
             </div>
 
             <div>
-              <label className="form-label" htmlFor="settings-email">
-                Email
+              <label className="form-label" htmlFor="settings-username">
+                Nom d'utilisateur
               </label>
               <input
-                id="settings-email"
-                type="email"
-                {...register('email')}
+                id="settings-username"
+                type="text"
+                {...register('username')}
                 className="form-input"
-                autoComplete="email"
+                autoComplete="username"
               />
-              {errors.email && <p className="form-error">{errors.email.message}</p>}
+              {errors.username && <p className="form-error">{errors.username.message}</p>}
             </div>
 
             <button type="submit" disabled={isSubmitting} className="btn-primary cursor-pointer">

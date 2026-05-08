@@ -101,7 +101,7 @@ export function Sidebar() {
           <div className="bg-white/10 rounded-lg p-4 mb-4">
             <p className="text-sm text-gray-300 mb-1">Connecté en tant que</p>
             <p className="font-semibold truncate">{user?.name}</p>
-            <p className="text-xs text-gray-400 truncate">{user?.email}</p>
+            <p className="text-xs text-gray-400 truncate">{user?.username}</p>
           </div>
 
           <button
